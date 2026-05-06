@@ -1,0 +1,65 @@
+{
+  "entities": {
+    "Mango": {
+      "title": "Mango Variety",
+      "description": "Information about a mango variety.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "pricePerKg": { "type": "number" },
+        "availability": { "type": "string", "enum": ["Available", "Out of Stock", "Coming Soon"] },
+        "isAPVariety": { "type": "boolean" },
+        "image": { "type": "string" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "number" }
+      },
+      "required": ["id", "name", "description", "pricePerKg", "availability", "image"]
+    },
+    "Review": {
+      "title": "Customer Review",
+      "description": "A review left by a customer for a specific mango variety.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "mangoId": { "type": "string" },
+        "userName": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["mangoId", "userName", "rating", "comment", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A customer order for mangos.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerEmail": { "type": "string" },
+        "items": { "type": "array" },
+        "totalAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["COD", "Online"] },
+        "status": { "type": "string", "enum": ["Pending", "Paid", "Shipped", "Delivered"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerName", "customerEmail", "items", "totalAmount", "paymentMethod", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "mangos": {
+      "schema": "Mango",
+      "description": "Primary catalog of mango varieties."
+    },
+    "reviews": {
+      "schema": "Review",
+      "description": "Collection of customer reviews."
+    },
+    "orders": {
+      "schema": "Order",
+      "description": "Collection of customer orders."
+    }
+  }
+}
